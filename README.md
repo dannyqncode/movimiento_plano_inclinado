@@ -2,7 +2,7 @@
 
 Análisis del descenso de un bloque por un plano inclinado, con y sin fricción, resuelto por dos caminos: **segunda ley de Newton con cinemática** y **trabajo y energía**. El objetivo es comprobar que ambos conducen a la misma velocidad final.
 
-**Universidad de Nariño** · Facultad de Ciencias Exactas y Naturales
+**Universidad de Nariño** · Facultad de Ciencias Exactas y Naturales<br>
 **Asignatura:** Herramientas para la Física II
 
 **Integrantes**
@@ -49,7 +49,7 @@ Un bloque parte del reposo en la parte superior del plano y recorre una distanci
 
 - Los dos métodos dan la misma velocidad final, con y sin fricción.
 - La fricción reduce la velocidad final un 19,2 % y aumenta el tiempo de recorrido un 23,7 %.
-- El porcentaje de energía disipada es $100\,\mu_k/\tan\theta$: no depende de la masa ni de la distancia.
+- El porcentaje de energía disipada es $(\mu_k/\tan\theta)\times 100$: no depende de la masa ni de la distancia.
 
 <p align="center">
   <img src="energia_tiempo.png" alt="Energía en función del tiempo, sin fricción y con fricción" width="800">

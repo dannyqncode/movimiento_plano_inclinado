@@ -6,15 +6,22 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[spanish]{babel}
+\usepackage[spanish,es-tabla]{babel}
 
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{amsmath}
+\usepackage{icomma}
+\usepackage{needspace}
+\usepackage{textcomp}
+\usepackage{caption}
+\captionsetup[table]{skip=8pt}
 \usepackage{authblk}
 \usepackage{siunitx}
 \usepackage[hidelinks]{hyperref}
 \usepackage{csquotes}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{Bibliography.bib}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{geometry}
@@ -54,7 +61,7 @@
     commentstyle=\color{codegreen},
     keywordstyle=\color{codeblue},
     stringstyle=\color{red},
-    basicstyle=\ttfamily\small,
+    basicstyle=\ttfamily\footnotesize\setstretch{1},
     breaklines=true,
     postbreak=\mbox{\textcolor{codegray}{$\hookrightarrow$}\space},
     frame=single,
@@ -66,7 +73,30 @@
     numbersep=8pt,
     showstringspaces=false,
     tabsize=4,
-    captionpos=b
+    captionpos=b,
+    literate=
+        {°}{{\textdegree}}1
+        {²}{{\textsuperscript{2}}}1
+        {·}{{\textperiodcentered}}1
+        {½}{{\textonehalf}}1
+        {¿}{{\textquestiondown}}1
+        {Á}{{\'A}}1
+        {×}{{$\times$}}1
+        {á}{{\'a}}1
+        {é}{{\'e}}1
+        {í}{{\'{\i}}}1
+        {ó}{{\'o}}1
+        {Δ}{{$\Delta$}}1
+        {Σ}{{$\Sigma$}}1
+        {θ}{{$\theta$}}1
+        {μ}{{$\mu$}}1
+        {–}{{--}}1
+        {→}{{$\rightarrow$}}1
+        {−}{{$-$}}1
+        {√}{{$\surd$}}1
+        {∥}{{$\parallel$}}1
+        {≠}{{$\neq$}}1
+        {✔}{{$\surd$}}1
 }
 
 \renewcommand{\lstlistingname}{Código}
@@ -91,23 +121,23 @@
 \vspace{0.3cm}
 
 {\large
-M. F. Mera\textsuperscript{1}
-D. A. Quenguán\textsuperscript{2}
-\quad\textbf{y}\quad
-A. L. Naranjo\textsuperscript{3}
+M. F. Mera,
+D. A. Quenguán
+y
+A. L. Naranjo
 }
 
 \vspace{0.2cm}
 
 {\small
-\textsuperscript{1}Facultad de Ciencias Exactas y Naturales,
+Facultad de Ciencias Exactas y Naturales,
 Departamento de Física, Universidad de Nariño
 }
 
 \vspace{0.1cm}
 
 {\small
-\textsuperscript{2}Herramientas para la Física II
+Asignatura: Herramientas para la Física II
 }
 
 \end{center}
@@ -134,7 +164,7 @@ El estudio del movimiento de un cuerpo sobre un plano inclinado
 constituye una aplicación fundamental de los principios de la
 mecánica clásica. Este sistema permite analizar la relación entre
 las fuerzas que actúan sobre un objeto, su aceleración y los cambios
-que experimenta su energía durante el movimiento. \cite{halliday,serway}
+que experimenta su energía durante el movimiento~\cite{halliday,serway}.
 
 Cuando un cuerpo desciende por una superficie inclinada, la fuerza
 gravitatoria puede descomponerse en dos componentes: una paralela
@@ -568,7 +598,7 @@ de la masa del bloque ni de la distancia recorrida.
 Para resolver numéricamente el problema se utilizó Python en
 un entorno de Jupyter Notebook. Esta herramienta permite combinar
 expresiones matemáticas, explicaciones físicas, cálculos numéricos
-y representaciones gráficas dentro de un mismo documento. \cite{python,jupyter}
+y representaciones gráficas dentro de un mismo documento~\cite{python,jupyter}.
 
 El procedimiento se organizó en dos escenarios. En el primero
 se consideró que el bloque desciende sin fricción; en el segundo
@@ -635,11 +665,11 @@ Aplicando la segunda ley de Newton,
 
 Al despejar la aceleración y sustituir los valores del problema,
 
-\begin{align}
+\begin{align*}
     a&=g\sin\theta\\
      &=9,81\sin(30^\circ)\\
      &=9,81(0,5).
-\end{align}
+\end{align*}
 
 Por tanto, la aceleración del bloque es
 
@@ -662,11 +692,11 @@ cinemática de la posición se reduce a
 
 Despejando el tiempo y sustituyendo los valores,
 
-\begin{align}
+\begin{align*}
     t&=\sqrt{\frac{2d}{a}}\\
      &=\sqrt{\frac{2(8,0)}{4,905}}\\
      &\approx 1,806\ \mathrm{s}.
-\end{align}
+\end{align*}
 
 El tiempo necesario para recorrer los $8,0\ \mathrm{m}$ es,
 por tanto,
@@ -686,11 +716,11 @@ cinemática independiente del tiempo,
 
 Como la velocidad inicial es nula,
 
-\begin{align}
+\begin{align*}
     v_f&=\sqrt{2ad}\\
        &=\sqrt{2(4,905)(8,0)}\\
        &\approx8,859\ \mathrm{m/s}.
-\end{align}
+\end{align*}
 
 Por consiguiente, la velocidad con la que el bloque llega
 al extremo inferior del plano es
@@ -710,10 +740,10 @@ La energía cinética se calcula mediante
 Sustituyendo la masa y utilizando la velocidad sin redondear
 en el cálculo,
 
-\begin{align}
+\begin{align*}
     K_f&=\frac{1}{2}(5,0)(8,859)^2\\
        &\approx196,20\ \mathrm{J}.
-\end{align}
+\end{align*}
 
 Así, la energía cinética final del bloque es
 
@@ -726,19 +756,19 @@ Así, la energía cinética final del bloque es
 Para verificar el resultado anterior, se calcula primero
 la altura vertical descendida por el bloque:
 
-\begin{align}
+\begin{align*}
     h&=d\sin\theta\\
      &=8,0\sin(30^\circ)\\
      &=4,0\ \mathrm{m}.
-\end{align}
+\end{align*}
 
 La energía potencial gravitatoria inicial es
 
-\begin{align}
+\begin{align*}
     U_i&=mgh\\
        &=(5,0)(9,81)(4,0)\\
        &=196,20\ \mathrm{J}.
-\end{align}
+\end{align*}
 
 Como no existe fricción, la energía mecánica se conserva.
 Tomando el extremo inferior como nivel de referencia,
@@ -750,11 +780,11 @@ se cumple
 
 La velocidad obtenida por conservación de la energía es
 
-\begin{align}
+\begin{align*}
     v_{f,E}&=\sqrt{2gh}\\
            &=\sqrt{2(9,81)(4,0)}\\
            &\approx8,859\ \mathrm{m/s}.
-\end{align}
+\end{align*}
 
 La diferencia entre las velocidades calculadas mediante
 cinemática y conservación de la energía es nula dentro
@@ -780,10 +810,10 @@ la fuerza normal está dada por
 
 Sustituyendo los valores del problema,
 
-\begin{align}
+\begin{align*}
     N&=(5,0)(9,81)\cos(30^\circ)\\
      &\approx42,48\ \mathrm{N}.
-\end{align}
+\end{align*}
 
 La fuerza de fricción cinética se calcula mediante
 
@@ -793,13 +823,22 @@ La fuerza de fricción cinética se calcula mediante
 
 Por tanto,
 
-\begin{align}
+\begin{align*}
     f_k&=(0,20)(42,48)\\
        &\approx8,50\ \mathrm{N}.
-\end{align}
+\end{align*}
 
 La fuerza de fricción tiene sentido contrario al desplazamiento
-del bloque.
+del bloque. Para que este acelere hacia abajo, la componente
+paralela del peso debe superar a la fricción, es decir,
+$mg\sin\theta>\mu_k mg\cos\theta$, lo que equivale a
+
+\begin{equation}
+    \tan\theta>\mu_k.
+    \label{eq:condicion}
+\end{equation}
+
+Como $\tan 30^\circ\approx0,577>0,20$, la condición se cumple.
 
 \subsubsection{Aceleración con fricción}
 
@@ -817,10 +856,10 @@ Despejando la aceleración,
 
 Al sustituir los parámetros,
 
-\begin{align}
+\begin{align*}
     a&=9,81[\sin(30^\circ)-0,20\cos(30^\circ)]\\
      &\approx3,206\ \mathrm{m/s^2}.
-\end{align}
+\end{align*}
 
 En consecuencia,
 
@@ -842,10 +881,10 @@ el tiempo de descenso se obtiene mediante
 
 Sustituyendo,
 
-\begin{align}
+\begin{align*}
     t&=\sqrt{\frac{2(8,0)}{3,20585}}\\
      &\approx2,234\ \mathrm{s}.
-\end{align}
+\end{align*}
 
 Por tanto, el tiempo de descenso es
 
@@ -866,10 +905,10 @@ La velocidad final se determina mediante la ecuación cinemática
 
 Al sustituir la aceleración calculada,
 
-\begin{align}
+\begin{align*}
     v_f&=\sqrt{2(3,20585)(8,0)}\\
        &\approx7,162\ \mathrm{m/s}.
-\end{align}
+\end{align*}
 
 Así, la velocidad final es
 
@@ -891,10 +930,10 @@ fuerza actúa en sentido contrario al desplazamiento:
 
 Sustituyendo los valores,
 
-\begin{align}
+\begin{align*}
     W_f&=-(8,496)(8,0)\\
        &\approx-67,97\ \mathrm{J}.
-\end{align}
+\end{align*}
 
 Por tanto,
 
@@ -933,13 +972,13 @@ Despejando la velocidad,
 
 Al sustituir los valores,
 
-\begin{align}
+\begin{align*}
     v_{f,E}
     &=\sqrt{\frac{2}{5,0}
     [(5,0)(9,81)(8,0)\sin(30^\circ)
     -(8,496)(8,0)]}\\
     &\approx7,162\ \mathrm{m/s}.
-\end{align}
+\end{align*}
 
 La velocidad obtenida mediante el teorema trabajo--energía
 coincide, dentro del redondeo numérico, con la calculada
@@ -979,10 +1018,10 @@ mediante
 
 Al sustituir los valores,
 
-\begin{align}
+\begin{align*}
     P&=\frac{67,97}{196,20}\times100\%\\
      &\approx34,64\%.
-\end{align}
+\end{align*}
 
 Por tanto, aproximadamente el $34,64\%$ de la energía potencial
 gravitatoria inicial se disipa debido a la fricción. El porcentaje
@@ -1004,10 +1043,12 @@ para el movimiento sin fricción y con fricción cinética.
 \midrule
 Aceleración ($\mathrm{m/s^2}$) & 4,905 & 3,206\\
 Tiempo ($\mathrm{s}$) & 1,806 & 2,234\\
-Velocidad final ($\mathrm{m/s}$) & 8,859 & 7,162\\
+Velocidad final, cinemática ($\mathrm{m/s}$) & 8,859 & 7,162\\
+Velocidad final, energía ($\mathrm{m/s}$) & 8,859 & 7,162\\
 Energía cinética final ($\mathrm{J}$) & 196,20 & 128,23\\
 Trabajo de fricción ($\mathrm{J}$) & 0 & $-67,97$\\
 Energía disipada ($\mathrm{J}$) & 0 & 67,97\\
+Energía disipada (\% de $U_i$) & 0 & 34,64\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1024,6 +1065,11 @@ fricción. La diferencia entre las energías cinéticas de ambos
 escenarios es aproximadamente igual a la magnitud del trabajo
 realizado por la fricción, lo que confirma el balance energético
 del sistema bajo las condiciones consideradas.
+
+En términos relativos, la fricción reduce la velocidad final un
+$19,2\%$ y la energía cinética final un $34,6\%$, y aumenta el
+tiempo de descenso un $23,7\%$. La energía cinética disminuye en
+mayor proporción que la velocidad porque es proporcional a $v^2$.
 
 
 
@@ -1043,30 +1089,31 @@ Sistema Internacional. Estos valores se utilizaron como entrada
 para los cálculos numéricos posteriores.
 
 
+\Needspace{10\baselineskip}
 \begin{lstlisting}[language=Python, caption={Importación de bibliotecas y definición de los parámetros físicos}, label={lst:parametros}]
-import math
-import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.patches import Polygon, Arc
+import math                       # funciones matemáticas de la biblioteca estándar
+import numpy as np                # arreglos numéricos (solo para las gráficas)
+import matplotlib.pyplot as plt   # gráficas
+from matplotlib.patches import Polygon, Arc   # figuras geométricas para el diagrama
 
-# Datos del problema (unidades SI)
-m = 5.0
-theta_grados = 30.0
-d = 8.0
-g = 9.81
-v0 = 0.0
-mu_k = 0.20
+# ---------------- Datos del enunciado (unidades SI) ----------------
+m = 5.0               # masa del bloque [kg]
+theta_grados = 30.0   # ángulo del plano con la horizontal [°]
+d = 8.0               # distancia recorrida sobre el plano [m]
+g = 9.81              # aceleración de la gravedad [m/s²]
+v0 = 0.0              # velocidad inicial [m/s] (el bloque parte del reposo)
+mu_k = 0.20           # coeficiente de fricción cinética (solo Parte B) [adimensional]
 
-# Conversion del angulo a radianes
+# Conversión del ángulo a radianes (math.sin y math.cos usan radianes)
 theta = math.radians(theta_grados)
 
 print("Datos del problema")
 print(f"  Masa                  m    = {m:.1f} kg")
-print(f"  Angulo                theta = {theta_grados:.0f} grados = {theta:.4f} rad")
+print(f"  Ángulo                θ    = {theta_grados:.0f}° = {theta:.4f} rad")
 print(f"  Distancia             d    = {d:.1f} m")
-print(f"  Gravedad              g    = {g:.2f} m/s^2")
+print(f"  Gravedad              g    = {g:.2f} m/s²")
 print(f"  Velocidad inicial     v0   = {v0:.1f} m/s")
-print(f"  Coef. friccion cin.   mu_k = {mu_k:.2f}")
+print(f"  Coef. fricción cin.   μk   = {mu_k:.2f}")
 \end{lstlisting}
 
 \subsection{Construcción del diagrama de cuerpo libre}
@@ -1078,115 +1125,84 @@ inclinación, mientras que los ejes de referencia se orientaron
 paralela y perpendicularmente a la superficie.
 
 
+\Needspace{10\baselineskip}
 \begin{lstlisting}[language=Python, caption={Geometría del plano inclinado y vectores de las fuerzas}, label={lst:geometria_diagrama}]
-# Magnitudes de las fuerzas
+# ---------- Magnitudes de las fuerzas (se usan solo para escalar las flechas) ----------
 peso = m * g
 normal = m * g * math.cos(theta)
 friccion = mu_k * normal
 
-# Geometria del plano inclinado
+# ---------- Geometría del dibujo (unidades arbitrarias) ----------
 longitud_plano = 10.0
 base = longitud_plano * math.cos(theta)
 altura = longitud_plano * math.sin(theta)
 
 # Vectores unitarios de los ejes inclinados
-u_x = np.array([math.cos(theta), -math.sin(theta)])
-u_y = np.array([math.sin(theta), math.cos(theta)])
+u_x = np.array([math.cos(theta), -math.sin(theta)])   # +x: paralelo al plano, hacia abajo
+u_y = np.array([math.sin(theta),  math.cos(theta)])   # +y: perpendicular al plano, hacia fuera
 \end{lstlisting}
 
 
 
 El bloque se representa mediante un polígono apoyado sobre el plano inclinado. Las fuerzas se dibujan mediante flechas, cuya dirección permite identificar el peso, la normal, la fricción y las componentes del peso respecto a los ejes de referencia.
 
-\begin{lstlisting}[language=Python, caption={Representación del bloque y las fuerzas}, label={lst:fuerzas_diagrama}]
-# Geometria del bloque
+\Needspace{10\baselineskip}
+\begin{lstlisting}[language=Python, caption={Representación del bloque}, label={lst:fuerzas_diagrama}]
+# Bloque: rectángulo apoyado sobre el plano
 ancho, alto = 1.6, 1.0
-contacto = np.array([0.0, altura]) + 4.0 * u_x
-
-esquinas = [
-    contacto - ancho/2 * u_x,
-    contacto + ancho/2 * u_x,
-    contacto + ancho/2 * u_x + alto * u_y,
-    contacto - ancho/2 * u_x + alto * u_y
-]
-
+contacto = np.array([0.0, altura]) + 4.0 * u_x            # punto medio de la cara apoyada
+esquinas = [contacto - ancho/2 * u_x,
+            contacto + ancho/2 * u_x,
+            contacto + ancho/2 * u_x + alto * u_y,
+            contacto - ancho/2 * u_x + alto * u_y]
 centro = contacto + alto/2 * u_y
 
-# Escala para representar las fuerzas
-escala = 3.5 / peso
+escala = 3.5 / peso   # longitud de flecha por newton
 
-# Creacion de la figura
 fig, ax = plt.subplots(figsize=(8, 5.5))
-
-ax.add_patch(Polygon(
-    [[0, 0], [base, 0], [0, altura]],
-    closed=True, facecolor="0.92", edgecolor="black"
-))
-
-ax.add_patch(Polygon(
-    esquinas, closed=True,
-    facecolor="#c9d9ee", edgecolor="black", zorder=2
-))
+ax.add_patch(Polygon([[0, 0], [base, 0], [0, altura]], closed=True,
+                     facecolor="0.92", edgecolor="black"))
+ax.add_patch(Polygon(esquinas, closed=True, facecolor="#c9d9ee", edgecolor="black", zorder=2))
 \end{lstlisting}
 
 
-\begin{lstlisting}[language=Python, caption={Representacion de las fuerzas y ejes de referencia}, label={lst:flechas_diagrama}]
-# Funcion para dibujar las fuerzas
-def flecha(origen, vector, color, etiqueta,
-           desplazamiento=(0.1, 0.1), estilo="-"):
-    ax.annotate(
-        "", xy=origen + vector, xytext=origen,
-        zorder=3,
-        arrowprops=dict(
-            arrowstyle="-|>", color=color, lw=2,
-            linestyle=estilo, mutation_scale=15
-        )
-    )
-    ax.text(
-        *(origen + vector + np.array(desplazamiento)),
-        etiqueta, color="black", fontsize=12, zorder=4
-    )
+\Needspace{10\baselineskip}
+\begin{lstlisting}[language=Python, caption={Representación de las fuerzas y los ejes de referencia}, label={lst:flechas_diagrama}]
+def flecha(origen, vector, color, etiqueta, desplazamiento=(0.1, 0.1), estilo="-"):
+    # Dibuja una flecha desde 'origen' con la dirección y longitud de 'vector'
+    ax.annotate("", xy=origen + vector, xytext=origen, zorder=3,
+                arrowprops=dict(arrowstyle="-|>", color=color, lw=2,
+                                linestyle=estilo, mutation_scale=15))
+    ax.text(*(origen + vector + np.array(desplazamiento)), etiqueta,
+            color="black", fontsize=12, zorder=4)
 
-# Peso y fuerza normal
-flecha(centro, escala * peso * np.array([0.0, -1.0]),
-       "#2a78d6", r"$\vec{P}$", (0.1, -0.3))
+flecha(centro, escala * peso * np.array([0.0, -1.0]), "#2a78d6", r"$m\vec{g}$", (0.1, -0.3))
+flecha(centro, escala * normal * u_y, "#1baf7a", r"$\vec{N}$", (0.05, 0.1))
+flecha(centro, escala * peso * math.sin(theta) * u_x, "0.45",
+       r"$mg\sin\theta$", (0.1, -0.1), estilo="--")
+flecha(centro, -escala * peso * math.cos(theta) * u_y, "0.45",
+       r"$mg\cos\theta$", (-1.6, -0.2), estilo="--")
+flecha(contacto - ancho/2 * u_x, -escala * friccion * u_x, "#eb6834",
+       r"$\vec{f}_k$", (-0.45, 0.15))
 
-flecha(centro, escala * normal * u_y,
-       "#1baf7a", r"$\vec{N}$", (0.05, 0.1))
-
-# Componentes del peso
-flecha(centro, escala * peso * math.sin(theta) * u_x,
-       "0.45", r"$mg\sin\theta$", (0.1, -0.1), estilo="--")
-
-flecha(centro, -escala * peso * math.cos(theta) * u_y,
-       "0.45", r"$mg\cos\theta$", (-1.6, -0.2), estilo="--")
-
-# Fuerza de friccion
-flecha(contacto - ancho/2 * u_x, -escala * friccion * u_x,
-       "#eb6834", r"$\vec{f}_k$", (-0.45, 0.15))
-
-# Angulo de inclinacion
-ax.add_patch(Arc(
-    (base, 0), 2.4, 2.4,
-    theta1=180-theta_grados, theta2=180
-))
+# Ángulo θ en el vértice inferior del plano
+ax.add_patch(Arc((base, 0), 2.4, 2.4, theta1=180 - theta_grados, theta2=180))
 ax.text(base - 1.75, 0.2, r"$\theta$", fontsize=13)
 
-# Ejes de referencia
+# Ejes inclinados de referencia
 origen_ejes = np.array([7.2, 3.8])
+flecha(origen_ejes, 1.1 * u_x, "black", r"$+x$", (0.05, -0.15))
+flecha(origen_ejes, 1.1 * u_y, "black", r"$+y$", (0.05, 0.05))
 
-flecha(origen_ejes, 1.1 * u_x,
-       "black", r"$+x$", (0.05, -0.15))
-
-flecha(origen_ejes, 1.1 * u_y,
-       "black", r"$+y$", (0.05, 0.05))
-
-# Ajustes finales de la figura
 ax.set_xlim(-0.5, base + 0.7)
 ax.set_ylim(-0.5, altura + 2.2)
 ax.set_aspect("equal")
 ax.axis("off")
 ax.set_title("Diagrama de cuerpo libre del bloque sobre el plano inclinado")
+
+plt.savefig("diagrama_plano_inclinado.png",
+            dpi=300, bbox_inches="tight", facecolor="white")
+plt.show()
 \end{lstlisting}
 
 
@@ -1209,29 +1225,183 @@ determinan mediante las ecuaciones cinemáticas. Finalmente,
 se calcula la energía cinética y se verifica la velocidad
 mediante la conservación de la energía mecánica.
 
-\begin{lstlisting}[language=Python, caption={Cálculo de las magnitudes físicas sin fricción}, label={lst:sin_friccion}]
-# Aceleracion sin friccion
-a_sf = g * math.sin(theta)
+\Needspace{10\baselineskip}
+\begin{lstlisting}[language=Python, caption={Caso sin fricción: ecuaciones de movimiento}, label={lst:sin_friccion}]
+# Fuerzas (Parte A: solo peso y normal)
+F_paralela = m * g * math.sin(theta)   # componente del peso paralela al plano [N]
+N = m * g * math.cos(theta)            # fuerza normal [N]
 
-# Tiempo de descenso
-t_sf = math.sqrt(2 * d / a_sf)
+# Segunda ley de Newton en el eje x:  ΣF∥ = m·a
+F_neta_sf = F_paralela
+a_sf = F_neta_sf / m
 
-# Velocidad final mediante cinematica
-vf_sf = math.sqrt(v0**2 + 2 * a_sf * d)
+print(f"Componente paralela del peso   F∥ = m g sinθ = {F_paralela:.3f} N")
+print(f"Fuerza normal                  N  = m g cosθ = {N:.3f} N")
+print(f"Aceleración (sin fricción)     a  = g sinθ   = {a_sf:.3f} m/s²")
 
-# Energia cinetica final
-Kf_sf = 0.5 * m * vf_sf**2
+def tiempo_recorrido(distancia, aceleracion, velocidad_inicial=0.0):
+    # Raíz positiva de  distancia = v0·t + ½·a·t²  (requiere aceleracion > 0)
+    discriminante = velocidad_inicial**2 + 2 * aceleracion * distancia
+    return (-velocidad_inicial + math.sqrt(discriminante)) / aceleracion
 
-# Verificacion mediante conservacion de energia
-h = d * math.sin(theta)
-vf_energia_sf = math.sqrt(2 * g * h)
+t_sf = tiempo_recorrido(d, a_sf, v0)
 
-print("Resultados sin friccion")
-print(f"Aceleracion: {a_sf:.3f} m/s^2")
-print(f"Tiempo: {t_sf:.3f} s")
-print(f"Velocidad final: {vf_sf:.3f} m/s")
-print(f"Energia cinetica final: {Kf_sf:.2f} J")
-print(f"Velocidad por energia: {vf_energia_sf:.3f} m/s")
+print(f"Tiempo de recorrido (sin fricción)  t = {t_sf:.3f} s")
+
+def velocidad_final_cinematica(distancia, aceleracion, velocidad_inicial=0.0):
+    # v_f = sqrt(v0² + 2·a·d)
+    return math.sqrt(velocidad_inicial**2 + 2 * aceleracion * distancia)
+
+vf_sf = velocidad_final_cinematica(d, a_sf, v0)
+vf_sf_por_tiempo = v0 + a_sf * t_sf          # comprobación con v = v0 + a·t
+
+print(f"Velocidad final   v_f = sqrt(v0² + 2ad) = {vf_sf:.3f} m/s")
+print(f"Comprobación      v_f = v0 + a·t        = {vf_sf_por_tiempo:.3f} m/s")
+print("¿Coinciden?", math.isclose(vf_sf, vf_sf_por_tiempo))
+
+def energia_cinetica(masa, velocidad):
+    # K = ½·m·v²
+    return 0.5 * masa * velocidad**2
+
+K_f_sf = energia_cinetica(m, vf_sf)
+
+print(f"Energía cinética final (sin fricción)  K_f = {K_f_sf:.2f} J")
+\end{lstlisting}
+
+\Needspace{10\baselineskip}
+\begin{lstlisting}[language=Python, caption={Caso sin fricción: conservación de la energía y verificación}, label={lst:energia_sin_friccion}]
+h = d * math.sin(theta)        # altura vertical descendida [m]
+E_i = m * g * h                # energía mecánica inicial = energía potencial [J]
+vf_energia_sf = math.sqrt(2 * g * h)   # de  m g h = ½ m v_f²
+E_f = energia_cinetica(m, vf_energia_sf)
+
+print(f"Altura descendida            h   = d sinθ  = {h:.3f} m")
+print(f"Energía mecánica inicial     E_i = m g h   = {E_i:.2f} J")
+print(f"Energía mecánica final       E_f = ½ m v²  = {E_f:.2f} J")
+print(f"Velocidad final (energía)    v_f = √(2gh)  = {vf_energia_sf:.3f} m/s")
+
+diferencia_v = abs(vf_sf - vf_energia_sf)
+
+print(f"v_f (Método I, cinemática) = {vf_sf:.6f} m/s")
+print(f"v_f (Método II, energía)   = {vf_energia_sf:.6f} m/s")
+print(f"Diferencia absoluta        = {diferencia_v:.2e} m/s")
+
+assert math.isclose(vf_sf, vf_energia_sf), "Las velocidades no coinciden"
+assert math.isclose(K_f_sf, E_i), "La energía mecánica no se conserva"
+print("\n✔ Ambos métodos dan la misma velocidad final y se cumple K_f = E_i.")
+\end{lstlisting}
+
+\subsection{Cálculo del movimiento con fricción}
+
+En el segundo escenario se calculan la fuerza normal y la fuerza
+de fricción, y se comprueba que el bloque acelera hacia abajo. Con
+la fuerza neta se obtienen la aceleración, el tiempo y la velocidad
+final, reutilizando las funciones del caso sin fricción.
+
+\Needspace{10\baselineskip}
+\begin{lstlisting}[language=Python, caption={Caso con fricción: ecuaciones de movimiento}, label={lst:con_friccion}]
+N_cf = m * g * math.cos(theta)   # fuerza normal [N] (igual que en la Parte A)
+f_k = mu_k * N_cf                # fuerza de fricción cinética [N]
+
+print(f"Fuerza normal               N   = m g cosθ = {N_cf:.3f} N")
+print(f"Fuerza de fricción cinética f_k = μk N     = {f_k:.3f} N")
+print(f"Componente paralela del peso F∥ = m g sinθ = {F_paralela:.3f} N")
+
+print(f"\nCondición de deslizamiento: tanθ = {math.tan(theta):.3f} > μk = {mu_k:.2f}  →",
+      math.tan(theta) > mu_k)
+assert math.tan(theta) > mu_k, "El bloque no aceleraría hacia abajo: tanθ <= μk"
+
+F_neta_cf = F_paralela - f_k            # fuerza neta paralela al plano [N]
+a_cf = F_neta_cf / m                    # segunda ley de Newton
+
+a_cf_formula = g * (math.sin(theta) - mu_k * math.cos(theta))   # expresión cerrada
+
+print(f"Fuerza neta paralela    ΣF∥ = m g sinθ − f_k      = {F_neta_cf:.3f} N")
+print(f"Aceleración (fuerzas)   a   = ΣF∥ / m             = {a_cf:.3f} m/s²")
+print(f"Aceleración (fórmula)   a   = g (sinθ − μk cosθ)  = {a_cf_formula:.3f} m/s²")
+assert math.isclose(a_cf, a_cf_formula)
+
+t_cf = tiempo_recorrido(d, a_cf, v0)
+
+print(f"Tiempo de recorrido (con fricción)  t = {t_cf:.3f} s")
+
+vf_cf = velocidad_final_cinematica(d, a_cf, v0)
+K_f_cf = energia_cinetica(m, vf_cf)
+
+print(f"Velocidad final (cinemática, con fricción)  v_f = {vf_cf:.3f} m/s")
+print(f"Energía cinética final (con fricción)       K_f = {K_f_cf:.2f} J")
+\end{lstlisting}
+
+Después se calculan el trabajo de cada fuerza, la velocidad mediante
+el teorema trabajo--energía, el balance de energía y el porcentaje
+disipado.
+
+\Needspace{10\baselineskip}
+\begin{lstlisting}[language=Python, caption={Caso con fricción: trabajo, energía y porcentaje disipado}, label={lst:trabajo_con_friccion}]
+W_peso = m * g * d * math.sin(theta)    # trabajo del peso [J]
+W_normal = 0.0                          # la normal es perpendicular al desplazamiento [J]
+W_friccion = -f_k * d                   # trabajo de la fricción [J]
+
+print(f"Trabajo del peso      W_g = m g d sinθ = {W_peso:.2f} J")
+print(f"Trabajo de la normal  W_N              = {W_normal:.2f} J")
+print(f"Trabajo de la fricción W_f = −f_k d    = {W_friccion:.2f} J")
+
+W_neto = W_peso + W_normal + W_friccion
+vf_trabajo_cf = math.sqrt(v0**2 + 2 * W_neto / m)
+
+print(f"Trabajo neto                 W_neto = {W_neto:.2f} J")
+print(f"v_f (teorema trabajo–energía)       = {vf_trabajo_cf:.6f} m/s")
+print(f"v_f (ecuaciones de movimiento)      = {vf_cf:.6f} m/s")
+print(f"Diferencia absoluta                 = {abs(vf_cf - vf_trabajo_cf):.2e} m/s")
+
+assert math.isclose(vf_cf, vf_trabajo_cf), "Las velocidades no coinciden"
+print("\n✔ Newton + cinemática y trabajo–energía dan la misma velocidad final.")
+
+U_i = m * g * h                     # energía potencial inicial [J]
+E_mec_final_cf = K_f_cf + 0.0       # U_f = 0 en el extremo inferior
+Delta_E_mec = E_mec_final_cf - U_i  # cambio de energía mecánica [J]
+E_disipada = -W_friccion            # energía disipada por fricción [J]
+
+print(f"Energía potencial inicial        U_i          = {U_i:.2f} J")
+print(f"Energía cinética final           K_f          = {K_f_cf:.2f} J")
+print(f"Energía disipada por fricción    |W_f|        = {E_disipada:.2f} J")
+print(f"Suma K_f + |W_f|                              = {K_f_cf + E_disipada:.2f} J")
+print(f"Cambio de energía mecánica       ΔE_mec       = {Delta_E_mec:.2f} J")
+print(f"Trabajo de la fricción           W_f          = {W_friccion:.2f} J")
+
+assert math.isclose(U_i, K_f_cf + E_disipada), "El balance de energía no cierra"
+assert math.isclose(Delta_E_mec, W_friccion), "ΔE_mec ≠ W_f"
+print("\n✔ El balance de energía se cumple: U_i = K_f + |W_f|  y  ΔE_mec = W_f.")
+
+porcentaje_disipado = E_disipada / U_i * 100
+porcentaje_formula = mu_k / math.tan(theta) * 100
+
+print(f"Porcentaje disipado  |W_f| / U_i × 100   = {porcentaje_disipado:.2f} %")
+print(f"Expresión cerrada    μk / tanθ × 100     = {porcentaje_formula:.2f} %")
+print(f"Porcentaje que llega como energía cinética = {K_f_cf / U_i * 100:.2f} %")
+assert math.isclose(porcentaje_disipado, porcentaje_formula)
+\end{lstlisting}
+
+\subsection{Datos para las gráficas}
+
+La posición y la velocidad se evalúan en 200 instantes entre el
+inicio del movimiento y la llegada al extremo inferior.
+
+\Needspace{10\baselineskip}
+\begin{lstlisting}[language=Python, caption={Posición y velocidad en función del tiempo}, label={lst:datos_graficas}]
+def movimiento_acelerado(aceleracion, t_final, velocidad_inicial=0.0, n_puntos=200):
+    # Devuelve arreglos de tiempo, posición y velocidad para un MRUA
+    tiempos = np.linspace(0.0, t_final, n_puntos)
+    posiciones = velocidad_inicial * tiempos + 0.5 * aceleracion * tiempos**2
+    velocidades = velocidad_inicial + aceleracion * tiempos
+    return tiempos, posiciones, velocidades
+
+tiempos_sf, posiciones_sf, velocidades_sf = movimiento_acelerado(a_sf, t_sf, v0)
+tiempos_cf, posiciones_cf, velocidades_cf = movimiento_acelerado(a_cf, t_cf, v0)
+
+# Colores fijos para cada caso (se mantienen en todas las gráficas)
+COLOR_SF = "#2a78d6"   # azul: sin fricción
+COLOR_CF = "#eb6834"   # naranja: con fricción
 \end{lstlisting}
 
 
@@ -1262,41 +1432,30 @@ aceleración causada por la fricción.
     \label{fig:posicion_tiempo}
 \end{figure}
 
-\subsection{Código utilizado para generar la gráfica}
+\subsection{Código de la gráfica de posición}
 
 La gráfica se obtuvo mediante Matplotlib, representando la posición
 en función del tiempo para ambos escenarios y señalando el instante
 en el que el bloque alcanza el extremo inferior del plano.
 
-\begin{lstlisting}[language=Python, caption={Representación de la posición en función del tiempo}, label={lst:grafica_posicion}]
+\Needspace{10\baselineskip}
+\begin{lstlisting}[language=Python, caption={Gráfica de la posición en función del tiempo}, label={lst:grafica_posicion}]
 fig, ax = plt.subplots(figsize=(8, 4.5))
+ax.plot(tiempos_sf, posiciones_sf, color=COLOR_SF, lw=2, label="Sin fricción")
+ax.plot(tiempos_cf, posiciones_cf, color=COLOR_CF, lw=2, label=r"Con fricción ($\mu_k = 0.20$)")
+ax.axhline(d, color="0.5", lw=1, ls=":", label=f"Extremo inferior (d = {d:.1f} m)")
 
-ax.plot(tiempos_sf, posiciones_sf,
-        color=COLOR_SF, lw=2, label="Sin friccion")
-
-ax.plot(tiempos_cf, posiciones_cf,
-        color=COLOR_CF, lw=2, label="Con friccion")
-
-ax.axhline(d, color="0.5", lw=1, ls=":",
-           label=f"Extremo inferior (d = {d:.1f} m)")
-
+# Marcar el instante de llegada de cada caso
 ax.plot(t_sf, d, "o", color=COLOR_SF, ms=8)
 ax.plot(t_cf, d, "o", color=COLOR_CF, ms=8)
-
-ax.annotate(f"t = {t_sf:.2f} s",
-            (t_sf, d), xytext=(-60, -30),
-            textcoords="offset points")
-
-ax.annotate(f"t = {t_cf:.2f} s",
-            (t_cf, d), xytext=(-60, -30),
-            textcoords="offset points")
+ax.annotate(f"t = {t_sf:.2f} s", (t_sf, d), xytext=(-60, -30), textcoords="offset points")
+ax.annotate(f"t = {t_cf:.2f} s", (t_cf, d), xytext=(-60, -30), textcoords="offset points")
 
 ax.set_xlabel("Tiempo t [s]")
-ax.set_ylabel("Posicion sobre el plano x [m]")
-ax.set_title("Posicion del bloque a lo largo del plano")
+ax.set_ylabel("Posición sobre el plano x [m]")
+ax.set_title("Posición del bloque a lo largo del plano")
 ax.grid(alpha=0.3)
 ax.legend()
-
 fig.savefig("posicion_tiempo.png",
             dpi=300, bbox_inches="tight", facecolor="white")
 plt.show()
@@ -1328,30 +1487,25 @@ para completar el recorrido.
     \label{fig:velocidad_tiempo}
 \end{figure}
 
-\subsection{Código utilizado para generar la gráfica}
+\subsection{Código de la gráfica de velocidad}
 
 La representación se obtuvo mediante Matplotlib. Se graficaron
 las velocidades calculadas en función del tiempo y se señalaron
 los puntos correspondientes a la llegada del bloque al extremo
 inferior del plano.
 
-\begin{lstlisting}[language=Python, caption={Representación de la velocidad en función del tiempo}, label={lst:grafica_velocidad}]
+\Needspace{10\baselineskip}
+\begin{lstlisting}[language=Python, caption={Gráfica de la velocidad en función del tiempo}, label={lst:grafica_velocidad}]
 fig, ax = plt.subplots(figsize=(8, 4.5))
-
 ax.plot(tiempos_sf, velocidades_sf, color=COLOR_SF, lw=2,
-        label=f"Sin friccion (pendiente a = {a_sf:.3f} m/s^2)")
+        label=f"Sin fricción (pendiente a = {a_sf:.3f} m/s²)")
 ax.plot(tiempos_cf, velocidades_cf, color=COLOR_CF, lw=2,
-        label=f"Con friccion (pendiente a = {a_cf:.3f} m/s^2)")
+        label=f"Con fricción (pendiente a = {a_cf:.3f} m/s²)")
 
 ax.plot(t_sf, vf_sf, "o", color=COLOR_SF, ms=8)
 ax.plot(t_cf, vf_cf, "o", color=COLOR_CF, ms=8)
-
-ax.annotate(f"vf = {vf_sf:.2f} m/s",
-            (t_sf, vf_sf), xytext=(10, -5),
-            textcoords="offset points")
-ax.annotate(f"vf = {vf_cf:.2f} m/s",
-            (t_cf, vf_cf), xytext=(-40, 12),
-            textcoords="offset points")
+ax.annotate(f"v_f = {vf_sf:.2f} m/s", (t_sf, vf_sf), xytext=(10, -5), textcoords="offset points")
+ax.annotate(f"v_f = {vf_cf:.2f} m/s", (t_cf, vf_cf), xytext=(-40, 12), textcoords="offset points")
 
 ax.set_xlabel("Tiempo t [s]")
 ax.set_ylabel("Velocidad v [m/s]")
@@ -1398,7 +1552,7 @@ de energía durante el descenso.
     \label{fig:energia_tiempo}
 \end{figure}
 
-\subsection{Código utilizado para generar la gráfica de energía}
+\subsection{Código de la gráfica de energía}
 
 Para representar las transformaciones de energía se calcularon
 las energías potencial y cinética en cada instante de tiempo.
@@ -1406,8 +1560,9 @@ En el escenario con fricción también se calculó la energía
 disipada, permitiendo comparar la energía mecánica con el
 balance total de energía.
 
-\begin{lstlisting}[language=Python, caption={Calculo y representacion de las energias durante el descenso}, label={lst:grafica_energia}]
-# Energias en cada instante
+\Needspace{10\baselineskip}
+\begin{lstlisting}[language=Python, caption={Cálculo y gráfica de las energías durante el descenso}, label={lst:grafica_energia}]
+# Energías en cada instante
 U_t_sf = m * g * (d - posiciones_sf) * math.sin(theta)
 K_t_sf = 0.5 * m * velocidades_sf**2
 
@@ -1417,41 +1572,31 @@ E_dis_t_cf = f_k * posiciones_cf
 
 COLOR_K, COLOR_U, COLOR_DIS = "#2a78d6", "#eb6834", "#1baf7a"
 
-fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(12, 4.5), sharey=True
-)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.5), sharey=True)
 
-# Panel izquierdo: sin friccion
-ax1.plot(tiempos_sf, U_t_sf, color=COLOR_U, lw=2,
-         label="Potencial U")
-ax1.plot(tiempos_sf, K_t_sf, color=COLOR_K, lw=2,
-         label="Cinetica K")
-ax1.plot(tiempos_sf, U_t_sf + K_t_sf, color="black",
-         lw=2, ls="--", label="Mecanica E = K + U")
-ax1.set_title("Sin friccion")
+# Panel izquierdo: sin fricción
+ax1.plot(tiempos_sf, U_t_sf, color=COLOR_U, lw=2, label="Potencial U")
+ax1.plot(tiempos_sf, K_t_sf, color=COLOR_K, lw=2, label="Cinética K")
+ax1.plot(tiempos_sf, U_t_sf + K_t_sf, color="black", lw=2, ls="--", label="Mecánica E = K + U")
+ax1.set_title("Sin fricción")
 ax1.set_xlabel("Tiempo t [s]")
-ax1.set_ylabel("Energia [J]")
+ax1.set_ylabel("Energía [J]")
 ax1.grid(alpha=0.3)
 ax1.legend(loc="center left")
 
-# Panel derecho: con friccion
-ax2.plot(tiempos_cf, U_t_cf, color=COLOR_U, lw=2,
-         label="Potencial U")
-ax2.plot(tiempos_cf, K_t_cf, color=COLOR_K, lw=2,
-         label="Cinetica K")
-ax2.plot(tiempos_cf, E_dis_t_cf, color=COLOR_DIS, lw=2,
-         label=r"Disipada $f_k\,x$")
-ax2.plot(tiempos_cf, U_t_cf + K_t_cf, color="black",
-         lw=2, ls="--", label="Mecanica E = K + U")
-ax2.plot(tiempos_cf, U_t_cf + K_t_cf + E_dis_t_cf,
-         color="0.5", lw=1.5, ls=":",
+# Panel derecho: con fricción
+ax2.plot(tiempos_cf, U_t_cf, color=COLOR_U, lw=2, label="Potencial U")
+ax2.plot(tiempos_cf, K_t_cf, color=COLOR_K, lw=2, label="Cinética K")
+ax2.plot(tiempos_cf, E_dis_t_cf, color=COLOR_DIS, lw=2, label=r"Disipada $f_k\,x$")
+ax2.plot(tiempos_cf, U_t_cf + K_t_cf, color="black", lw=2, ls="--", label="Mecánica E = K + U")
+ax2.plot(tiempos_cf, U_t_cf + K_t_cf + E_dis_t_cf, color="0.5", lw=1.5, ls=":",
          label=r"Total $K + U + f_k\,x$")
-ax2.set_title(r"Con friccion ($\mu_k = 0.20$)")
+ax2.set_title(r"Con fricción ($\mu_k = 0.20$)")
 ax2.set_xlabel("Tiempo t [s]")
 ax2.grid(alpha=0.3)
 ax2.legend(loc="center left")
 
-fig.suptitle("Transformaciones de energia durante el descenso")
+fig.suptitle("Transformaciones de energía durante el descenso")
 fig.tight_layout()
 fig.savefig("energia_tiempo.png",
             dpi=300, bbox_inches="tight", facecolor="white")
@@ -1502,36 +1647,21 @@ escenarios. La programación constituyó una herramienta para
 contrastar los resultados analíticos y facilitar la interpretación
 física del movimiento y de las transformaciones de energía.
 
+\item Los dos métodos son equivalentes, pero ofrecen ventajas
+distintas. La segunda ley de Newton y la cinemática describen la
+evolución temporal del movimiento y permiten obtener el tiempo de
+descenso, aunque exigen descomponer las fuerzas y, para usar las
+ecuaciones empleadas, una aceleración constante. El método de
+trabajo y energía relaciona directamente los estados inicial y
+final sin calcular la aceleración y hace explícita la energía
+disipada, pero no proporciona por sí solo el tiempo de descenso.
+
 \end{enumerate}
 
 % ---------------------------------------------------------
 % REFERENCIAS
 % ---------------------------------------------------------
 
-\begin{thebibliography}{9}
-
-\bibitem{halliday}
-Halliday, D., Resnick, R., y Walker, J.
-\textit{Fundamentals of Physics}.
-Wiley.
-
-\bibitem{serway}
-Serway, R. A., y Jewett, J. W.
-\textit{Physics for Scientists and Engineers}.
-Cengage Learning.
-
-\bibitem{python}
-Python Software Foundation.
-\textit{Python Documentation}.
-Disponible en:
-\url{https://docs.python.org/3/}
-
-\bibitem{jupyter}
-Project Jupyter.
-\textit{Jupyter Documentation}.
-Disponible en:
-\url{https://docs.jupyter.org/}
-
-\end{thebibliography}
+\printbibliography[title={Referencias}]
 
 \end{document}

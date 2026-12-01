@@ -98,5 +98,7 @@ Para probar otros valores se modifican `m`, `theta_grados`, `d`, `g` o `mu_k` en
 ```bash
 cd informe
 pdflatex movimiento_plano_inclinado.tex
+biber movimiento_plano_inclinado
+pdflatex movimiento_plano_inclinado.tex
 pdflatex movimiento_plano_inclinado.tex
 ```

@@ -1,0 +1,1537 @@
+\documentclass[12pt,a4paper]{article}
+
+% ---------------------------------------------------------
+% PAQUETES
+% ---------------------------------------------------------
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{authblk}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{csquotes}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0.0,0.45,0.0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codeblue}{rgb}{0.0,0.2,0.7}
+\definecolor{codebackground}{rgb}{0.96,0.96,0.96}
+
+% ---------------------------------------------------------
+% CONFIGURACIÓN DE PÁGINA
+% ---------------------------------------------------------
+
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\onehalfspacing
+
+% ---------------------------------------------------------
+% CONFIGURACIÓN DE CÓDIGO
+% ---------------------------------------------------------
+
+
+\lstset{
+    backgroundcolor=\color{codebackground},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codeblue},
+    stringstyle=\color{red},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    postbreak=\mbox{\textcolor{codegray}{$\hookrightarrow$}\space},
+    frame=single,
+    columns=fullflexible,
+    keepspaces=true,
+    numbers=left,
+    numberstyle=\tiny\color{codegray},
+    stepnumber=1,
+    numbersep=8pt,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b
+}
+
+\renewcommand{\lstlistingname}{Código}
+
+
+% ---------------------------------------------------------
+% INFORMACIÓN DEL DOCUMENTO
+% ---------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+
+\vspace*{-1cm}
+
+\includegraphics[width=0.3\textwidth]{logo/logo.png}
+
+\vspace{0.3cm}
+
+{\LARGE\textbf{Movimiento en un plano inclinado}}
+
+\vspace{0.3cm}
+
+{\large
+M. F. Mera\textsuperscript{1}
+D. A. Quenguán\textsuperscript{2}
+\quad\textbf{y}\quad
+A. L. Naranjo\textsuperscript{3}
+}
+
+\vspace{0.2cm}
+
+{\small
+\textsuperscript{1}Facultad de Ciencias Exactas y Naturales,
+Departamento de Física, Universidad de Nariño
+}
+
+\vspace{0.1cm}
+
+{\small
+\textsuperscript{2}Herramientas Computacionales para Física
+}
+
+\end{center}
+
+% ---------------------------------------------------------
+% RESUMEN
+% ---------------------------------------------------------
+
+\begin{abstract}
+
+En este trabajo se analiza el movimiento de un bloque sobre un plano inclinado mediante las ecuaciones de movimiento y los principios de trabajo y energía. Inicialmente, se estudia el sistema en ausencia de fricción, determinando la aceleración, el tiempo de descenso, la velocidad final y la energía cinética del bloque. Posteriormente, se emplea el principio de conservación de la energía mecánica para verificar la velocidad obtenida mediante las ecuaciones cinemáticas. Finalmente, se incorpora una fuerza de fricción cinética y se determina su efecto sobre el movimiento, el trabajo realizado y la energía disipada. Los cálculos se desarrollan mediante Python en un cuaderno de Jupyter Notebook, lo que permite contrastar los resultados obtenidos por los diferentes métodos y analizar su consistencia física.\\
+
+\textbf{Palabras clave:} Mecánica clásica, plano inclinado, segunda ley de Newton, conservación de la energía, fricción cinética, Python.
+
+\end{abstract}
+
+% ---------------------------------------------------------
+% INTRODUCCIÓN
+% ---------------------------------------------------------
+
+\section{Introducción}
+
+El estudio del movimiento de un cuerpo sobre un plano inclinado
+constituye una aplicación fundamental de los principios de la
+mecánica clásica. Este sistema permite analizar la relación entre
+las fuerzas que actúan sobre un objeto, su aceleración y los cambios
+que experimenta su energía durante el movimiento. \cite{halliday,serway}
+
+Cuando un cuerpo desciende por una superficie inclinada, la fuerza
+gravitatoria puede descomponerse en dos componentes: una paralela
+y otra perpendicular al plano. La componente paralela es responsable
+de la aceleración del bloque, mientras que la componente perpendicular
+se relaciona con la fuerza normal ejercida por la superficie. Si se
+desprecia la fricción, el movimiento puede estudiarse mediante la
+segunda ley de Newton y las ecuaciones cinemáticas para aceleración
+constante.
+
+Por otra parte, el principio de conservación de la energía mecánica
+permite determinar la velocidad final del cuerpo a partir de la
+transformación de energía potencial gravitatoria en energía cinética.
+La comparación entre ambos procedimientos constituye una forma de
+verificar la consistencia de los resultados obtenidos.
+
+En una situación más realista, la presencia de fricción cinética
+modifica la dinámica del sistema, reduce la aceleración y la velocidad
+final, e implica una transferencia de energía mecánica al entorno.
+Este efecto puede cuantificarse mediante el trabajo realizado por
+la fuerza de fricción y el teorema trabajo--energía.
+
+En este trabajo se estudia el descenso de un bloque sobre un plano
+inclinado de ángulo constante, considerando inicialmente una
+superficie sin fricción y, posteriormente, una superficie con
+fricción cinética. El desarrollo analítico se complementa con
+cálculos implementados en Python mediante Jupyter Notebook, con
+el propósito de comparar los métodos de solución y analizar
+cuantitativamente las transformaciones de energía.
+
+% ---------------------------------------------------------
+% OBJETIVOS
+% ---------------------------------------------------------
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Analizar el movimiento de un bloque sobre un plano inclinado
+mediante la segunda ley de Newton, las ecuaciones cinemáticas
+y los principios de trabajo y energía, con el fin de comparar
+los resultados obtenidos en ausencia y presencia de fricción
+cinética.
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}
+
+    \item Determinar la aceleración, el tiempo de descenso,
+    la velocidad final y la energía cinética del bloque
+    para el caso sin fricción.
+
+    \item Verificar la velocidad final mediante el principio
+    de conservación de la energía mecánica y compararla
+    con la obtenida mediante las ecuaciones de movimiento.
+
+    \item Calcular la fuerza normal y la fuerza de fricción
+    cinética, y analizar su influencia sobre la aceleración
+    y el tiempo de descenso.
+
+    \item Determinar el trabajo realizado por la fricción
+    y verificar la velocidad final mediante el teorema
+    trabajo--energía.
+
+    \item Comparar los resultados de ambos escenarios y
+    calcular el porcentaje de energía potencial gravitatoria
+    inicial disipada por la fricción.
+
+    \item Implementar los cálculos en Python mediante
+    Jupyter Notebook, utilizando procedimientos reproducibles
+    para comprobar la consistencia de los resultados.
+
+\end{itemize}
+
+% ---------------------------------------------------------
+% PLANTEAMIENTO DEL PROBLEMA
+% ---------------------------------------------------------
+
+\section{Planteamiento del problema}
+
+Se considera un bloque de masa $m=5,0\,\mathrm{kg}$ que parte
+del reposo desde la parte superior de un plano inclinado que
+forma un ángulo $\theta=30^\circ$ con la horizontal. La
+distancia recorrida sobre la superficie es $d=8,0\,\mathrm{m}$
+y la aceleración de la gravedad se toma como
+$g=9,81\,\mathrm{m/s^2}$.
+
+En la primera parte del análisis se desprecia la fricción
+entre el bloque y la superficie. Se determinan la aceleración,
+el tiempo de descenso, la velocidad final y la energía cinética,
+y se verifica la velocidad mediante el principio de conservación
+de la energía mecánica.
+
+Posteriormente, se considera una superficie con fricción
+cinética, caracterizada por el coeficiente $\mu_k=0,20$.
+En este caso se estudian nuevamente las magnitudes cinemáticas,
+el trabajo realizado por la fricción y el balance energético
+del sistema.
+
+\subsection{Parámetros físicos}
+
+Los valores empleados en el desarrollo se resumen en la
+Tabla~\ref{tab:parametros}.
+
+\begin{table}[H]
+    \centering
+    \caption{Parámetros iniciales del sistema físico.}
+    \label{tab:parametros}
+    \begin{tabular}{lc}
+        \toprule
+        \textbf{Magnitud} & \textbf{Valor} \\
+        \midrule
+        Masa del bloque, $m$ & $5,0\,\mathrm{kg}$ \\
+        Ángulo del plano, $\theta$ & $30^\circ$ \\
+        Distancia recorrida, $d$ & $8,0\,\mathrm{m}$ \\
+        Gravedad, $g$ & $9,81\,\mathrm{m/s^2}$ \\
+        Velocidad inicial, $v_0$ & $0\,\mathrm{m/s}$ \\
+        Coeficiente de fricción, $\mu_k$ & $0,20$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ---------------------------------------------------------
+% MARCO TEÓRICO
+% ---------------------------------------------------------
+
+\section{Marco teórico}
+
+\subsection{Fuerzas sobre un plano inclinado}
+
+Un bloque que se encuentra sobre un plano inclinado está sometido
+a la fuerza gravitatoria, dirigida verticalmente hacia abajo, y a
+la fuerza normal ejercida por la superficie. Cuando existe fricción,
+también actúa una fuerza tangencial que se opone al movimiento
+relativo entre las superficies.
+
+Para facilitar el análisis, se establece un sistema de referencia
+con un eje paralelo al plano inclinado y otro perpendicular a este.
+La fuerza gravitatoria, cuyo módulo es $mg$, puede descomponerse
+en dos componentes:
+
+\begin{equation}
+    F_{\parallel}=mg\sin\theta,
+    \label{eq:fuerza_paralela}
+\end{equation}
+
+\begin{equation}
+    F_{\perp}=mg\cos\theta,
+    \label{eq:fuerza_perpendicular}
+\end{equation}
+
+La componente paralela al plano es la responsable de impulsar
+el bloque cuesta abajo, mientras que la componente perpendicular
+determina, en ausencia de aceleración normal, la magnitud de la
+fuerza normal. Por tanto,
+
+\begin{equation}
+    N=mg\cos\theta.
+    \label{eq:normal}
+\end{equation}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{imagenes/diagrama_plano_inclinado.png}
+    \caption{Diagrama de cuerpo libre del bloque sobre el plano inclinado. Se representan el peso, la fuerza normal, la fuerza de fricción y las componentes del peso.}
+    \label{fig:diagrama_cuerpo_libre}
+\end{figure}
+
+
+
+
+\subsection{Segunda ley de Newton}
+
+La segunda ley de Newton establece que la fuerza neta que actúa
+sobre un cuerpo es igual al producto de su masa por su aceleración:
+
+\begin{equation}
+    \sum F_{\parallel}=ma.
+    \label{eq:segunda_ley}
+\end{equation}
+
+En ausencia de fricción, la única fuerza paralela al plano es
+la componente del peso. En consecuencia,
+
+\begin{equation}
+    mg\sin\theta=ma.
+\end{equation}
+
+Al cancelar la masa, se obtiene la aceleración del bloque:
+
+\begin{equation}
+    \boxed{a=g\sin\theta}.
+    \label{eq:aceleracion_sin_friccion}
+\end{equation}
+
+Cuando existe fricción cinética, su magnitud está dada por
+
+\begin{equation}
+    f_k=\mu_k N,
+    \label{eq:friccion}
+\end{equation}
+
+donde $\mu_k$ representa el coeficiente de fricción cinética.
+Como esta fuerza se opone al descenso, la fuerza neta paralela
+al plano se expresa como
+
+\begin{equation}
+    mg\sin\theta-f_k=ma.
+\end{equation}
+
+Sustituyendo las ecuaciones~\eqref{eq:normal} y
+\eqref{eq:friccion}, resulta
+
+\begin{equation}
+    mg\sin\theta-\mu_k mg\cos\theta=ma.
+\end{equation}
+
+Por tanto, la aceleración en presencia de fricción es
+
+\begin{equation}
+    \boxed{a=g(\sin\theta-\mu_k\cos\theta)}.
+    \label{eq:aceleracion_con_friccion}
+\end{equation}
+
+\subsection{Ecuaciones cinemáticas}
+
+Como el bloque se desplaza a lo largo de una trayectoria rectilínea
+y la aceleración es constante en cada escenario, se utilizan las
+ecuaciones cinemáticas del movimiento uniformemente acelerado.
+
+La posición recorrida desde el estado inicial se expresa como
+
+\begin{equation}
+    d=v_0t+\frac{1}{2}at^2.
+    \label{eq:posicion}
+\end{equation}
+
+Debido a que el bloque parte del reposo, $v_0=0$, la ecuación
+anterior se reduce a
+
+\begin{equation}
+    d=\frac{1}{2}at^2.
+\end{equation}
+
+Despejando el tiempo de descenso, se obtiene
+
+\begin{equation}
+    \boxed{t=\sqrt{\frac{2d}{a}}}.
+    \label{eq:tiempo}
+\end{equation}
+
+Por otra parte, la relación entre la velocidad final, la velocidad
+inicial, la aceleración y el desplazamiento está dada por
+
+\begin{equation}
+    v_f^2=v_0^2+2ad.
+    \label{eq:velocidad_general}
+\end{equation}
+
+Para un bloque que parte del reposo y desciende en el sentido
+positivo del eje elegido, la velocidad final es
+
+\begin{equation}
+    \boxed{v_f=\sqrt{2ad}}.
+    \label{eq:velocidad_final}
+\end{equation}
+
+\subsection{Energía mecánica y conservación de la energía}
+
+La energía mecánica de un sistema se define como la suma de su
+energía cinética y su energía potencial. Para el movimiento de
+un bloque bajo la acción de la gravedad, estas energías se
+expresan como
+
+\begin{equation}
+    K=\frac{1}{2}mv^2,
+    \label{eq:energia_cinetica}
+\end{equation}
+
+\begin{equation}
+    U=mgh,
+    \label{eq:energia_potencial}
+\end{equation}
+
+donde $m$ es la masa del bloque, $v$ su velocidad, $g$ la
+aceleración gravitatoria y $h$ la altura respecto a un nivel
+de referencia.
+
+La energía mecánica total está dada por
+
+\begin{equation}
+    E_m=K+U.
+    \label{eq:energia_mecanica}
+\end{equation}
+
+Para el bloque que desciende una distancia $d$ sobre un plano
+inclinado de ángulo $\theta$, la diferencia de altura entre
+los extremos del recorrido es
+
+\begin{equation}
+    h=d\sin\theta.
+    \label{eq:altura}
+\end{equation}
+
+Cuando no existe fricción, la energía mecánica se conserva.
+Si el bloque parte del reposo y se toma el extremo inferior
+como nivel de referencia para la energía potencial, se cumple
+
+\begin{equation}
+    E_i=E_f.
+\end{equation}
+
+Por tanto,
+
+\begin{equation}
+    mgh=\frac{1}{2}mv_f^2.
+    \label{eq:conservacion_energia}
+\end{equation}
+
+Al despejar la velocidad final, se obtiene
+
+\begin{equation}
+    \boxed{v_f=\sqrt{2gh}}.
+    \label{eq:velocidad_energia}
+\end{equation}
+
+Esta expresión permite determinar la velocidad final sin
+calcular previamente el tiempo de descenso. La comparación
+con la ecuación cinemática constituye una comprobación de
+la equivalencia entre ambos métodos.
+
+\subsection{Trabajo de las fuerzas y teorema trabajo--energía}
+
+El trabajo realizado por una fuerza constante se define como
+el producto escalar entre la fuerza y el desplazamiento:
+
+\begin{equation}
+    W=Fd\cos\phi,
+    \label{eq:trabajo}
+\end{equation}
+
+donde $\phi$ es el ángulo entre la dirección de la fuerza y
+la del desplazamiento.
+
+Durante el descenso, la fuerza de fricción cinética actúa en
+sentido contrario al movimiento, por lo que el ángulo entre
+ambos vectores es $180^\circ$. En consecuencia, el trabajo
+de la fricción es negativo:
+
+\begin{equation}
+    W_f=-f_kd.
+    \label{eq:trabajo_friccion}
+\end{equation}
+
+El teorema trabajo--energía establece que el trabajo neto
+realizado sobre el bloque es igual al cambio de su energía
+cinética:
+
+\begin{equation}
+    W_{\mathrm{neto}}=\Delta K=K_f-K_i.
+    \label{eq:teorema_trabajo_energia}
+\end{equation}
+
+En el plano inclinado, el peso realiza trabajo positivo
+durante el descenso, mientras que la fricción realiza
+trabajo negativo. La fuerza normal no realiza trabajo,
+ya que es perpendicular al desplazamiento. Por tanto,
+
+\begin{equation}
+    mgd\sin\theta-f_kd
+    =\frac{1}{2}mv_f^2,
+    \label{eq:balance_trabajo}
+\end{equation}
+
+donde se ha considerado que la velocidad inicial es cero.
+
+Esta ecuación permite determinar la velocidad final
+teniendo en cuenta el trabajo de las fuerzas que actúan
+sobre el bloque y verificar el resultado obtenido mediante
+las ecuaciones de movimiento.
+
+\subsection{Energía disipada por fricción}
+
+En presencia de fricción, la energía mecánica del bloque
+disminuye debido al trabajo negativo de la fuerza disipativa.
+La magnitud de la energía transferida al entorno por esta
+fuerza, bajo el modelo considerado, es
+
+\begin{equation}
+    E_{\mathrm{disipada}}=|W_f|.
+    \label{eq:energia_disipada}
+\end{equation}
+
+Para cuantificar esta pérdida, se define el porcentaje de
+energía potencial gravitatoria inicial disipada como
+
+\begin{equation}
+    P=\frac{E_{\mathrm{disipada}}}{U_i}\times100\%.
+    \label{eq:porcentaje_disipado}
+\end{equation}
+
+Como la energía potencial inicial es $U_i=mgh$ y la magnitud
+del trabajo de fricción es $|W_f|=\mu_kmgd\cos\theta$, al
+utilizar $h=d\sin\theta$ se obtiene
+
+\begin{equation}
+    P=
+    \frac{\mu_kmgd\cos\theta}
+    {mgd\sin\theta}\times100\%.
+\end{equation}
+
+Al simplificar las cantidades comunes, resulta
+
+\begin{equation}
+    \boxed{P=\mu_k\cot\theta\times100\%}.
+    \label{eq:porcentaje_final}
+\end{equation}
+
+Esta expresión muestra que, para el modelo físico utilizado,
+el porcentaje de energía potencial inicial disipada depende
+del coeficiente de fricción y del ángulo del plano, pero no
+de la masa del bloque ni de la distancia recorrida.
+
+% ---------------------------------------------------------
+% METODOLOGÍA COMPUTACIONAL
+% ---------------------------------------------------------
+
+\section{Metodología computacional}
+
+Para resolver numéricamente el problema se utilizó Python en
+un entorno de Jupyter Notebook. Esta herramienta permite combinar
+expresiones matemáticas, explicaciones físicas, cálculos numéricos
+y representaciones gráficas dentro de un mismo documento. \cite{python,jupyter}
+
+El procedimiento se organizó en dos escenarios. En el primero
+se consideró que el bloque desciende sin fricción; en el segundo
+se incorporó un coeficiente de fricción cinética de
+$\mu_k=0,20$. En ambos casos se mantuvieron constantes la masa,
+el ángulo del plano, la distancia recorrida y la aceleración
+gravitatoria.
+
+\subsection{Definición de parámetros}
+
+Los parámetros físicos se definieron mediante variables en
+Python para evitar la repetición de valores y facilitar la
+reproducción de los cálculos. El ángulo de inclinación se
+convirtió a radianes cuando fue necesario utilizar funciones
+trigonométricas de la biblioteca matemática.
+
+\subsection{Procedimiento de cálculo}
+
+Para el caso sin fricción, se calculó la aceleración mediante
+la segunda ley de Newton. A partir de este resultado se
+determinaron el tiempo de descenso, la velocidad final y la
+energía cinética. Posteriormente, se calculó la altura vertical
+recorrida y se obtuvo una segunda estimación de la velocidad
+mediante la conservación de la energía mecánica.
+
+Para el caso con fricción, se calcularon primero la fuerza
+normal y la magnitud de la fuerza de fricción cinética. Estos
+valores permitieron determinar la aceleración, el tiempo de
+descenso y la velocidad final. También se evaluó el trabajo
+de la fricción y se aplicó el teorema trabajo--energía para
+obtener una verificación independiente de la velocidad final.
+
+\subsection{Verificación numérica}
+
+La consistencia de los cálculos se evaluó comparando las
+velocidades finales obtenidas por los métodos cinemático y
+energético. Además, se comprobó el balance entre el trabajo
+neto y el cambio de energía cinética. Estas verificaciones
+permiten identificar posibles discrepancias debidas a errores
+de cálculo o al redondeo numérico.
+
+Finalmente, los resultados de ambos escenarios se organizaron
+en una tabla comparativa para analizar la influencia de la
+fricción sobre el movimiento y la transformación de energía.
+
+
+% ---------------------------------------------------------
+% RESULTADOS Y ANÁLISIS
+% ---------------------------------------------------------
+
+\section{Resultados y análisis}
+
+\subsection{Caso I: movimiento sin fricción}
+
+\subsubsection{Aceleración del bloque}
+
+En ausencia de fricción, la fuerza neta paralela al plano
+inclinado corresponde a la componente del peso $mg\sin\theta$.
+Aplicando la segunda ley de Newton,
+
+\begin{equation}
+    mg\sin\theta=ma.
+\end{equation}
+
+Al despejar la aceleración y sustituir los valores del problema,
+
+\begin{align}
+    a&=g\sin\theta\\
+     &=9,81\sin(30^\circ)\\
+     &=9,81(0,5).
+\end{align}
+
+Por tanto, la aceleración del bloque es
+
+\begin{equation}
+    \boxed{a=4,905\ \mathrm{m/s^2}}.
+\end{equation}
+
+Este resultado indica que, bajo las condiciones consideradas,
+el bloque aumenta su velocidad a una tasa constante durante
+el descenso.
+
+\subsubsection{Tiempo de descenso}
+
+El bloque parte del reposo, por lo que $v_0=0$. La ecuación
+cinemática de la posición se reduce a
+
+\begin{equation}
+    d=\frac{1}{2}at^2.
+\end{equation}
+
+Despejando el tiempo y sustituyendo los valores,
+
+\begin{align}
+    t&=\sqrt{\frac{2d}{a}}\\
+     &=\sqrt{\frac{2(8,0)}{4,905}}\\
+     &\approx 1,806\ \mathrm{s}.
+\end{align}
+
+El tiempo necesario para recorrer los $8,0\ \mathrm{m}$ es,
+por tanto,
+
+\begin{equation}
+    \boxed{t\approx1,806\ \mathrm{s}}.
+\end{equation}
+
+\subsubsection{Velocidad final}
+
+La velocidad final se determina a partir de la ecuación
+cinemática independiente del tiempo,
+
+\begin{equation}
+    v_f^2=v_0^2+2ad.
+\end{equation}
+
+Como la velocidad inicial es nula,
+
+\begin{align}
+    v_f&=\sqrt{2ad}\\
+       &=\sqrt{2(4,905)(8,0)}\\
+       &\approx8,859\ \mathrm{m/s}.
+\end{align}
+
+Por consiguiente, la velocidad con la que el bloque llega
+al extremo inferior del plano es
+
+\begin{equation}
+    \boxed{v_f\approx8,859\ \mathrm{m/s}}.
+\end{equation}
+
+\subsubsection{Energía cinética final}
+
+La energía cinética se calcula mediante
+
+\begin{equation}
+    K_f=\frac{1}{2}mv_f^2.
+\end{equation}
+
+Sustituyendo la masa y utilizando la velocidad sin redondear
+en el cálculo,
+
+\begin{align}
+    K_f&=\frac{1}{2}(5,0)(8,859)^2\\
+       &\approx196,20\ \mathrm{J}.
+\end{align}
+
+Así, la energía cinética final del bloque es
+
+\begin{equation}
+    \boxed{K_f=196,20\ \mathrm{J}}.
+\end{equation}
+
+\subsubsection{Verificación mediante conservación de la energía}
+
+Para verificar el resultado anterior, se calcula primero
+la altura vertical descendida por el bloque:
+
+\begin{align}
+    h&=d\sin\theta\\
+     &=8,0\sin(30^\circ)\\
+     &=4,0\ \mathrm{m}.
+\end{align}
+
+La energía potencial gravitatoria inicial es
+
+\begin{align}
+    U_i&=mgh\\
+       &=(5,0)(9,81)(4,0)\\
+       &=196,20\ \mathrm{J}.
+\end{align}
+
+Como no existe fricción, la energía mecánica se conserva.
+Tomando el extremo inferior como nivel de referencia,
+se cumple
+
+\begin{equation}
+    U_i=K_f.
+\end{equation}
+
+La velocidad obtenida por conservación de la energía es
+
+\begin{align}
+    v_{f,E}&=\sqrt{2gh}\\
+           &=\sqrt{2(9,81)(4,0)}\\
+           &\approx8,859\ \mathrm{m/s}.
+\end{align}
+
+La diferencia entre las velocidades calculadas mediante
+cinemática y conservación de la energía es nula dentro
+de la precisión numérica utilizada. Por tanto, ambos
+métodos conducen al mismo resultado, como se espera
+para un sistema sin fuerzas disipativas.
+
+
+\subsection{Caso II: movimiento con fricción cinética}
+
+En este escenario se considera un coeficiente de fricción cinética
+$\mu_k=0,20$. La fuerza de fricción se opone al movimiento del
+bloque y modifica tanto su aceleración como su velocidad final.
+
+\subsubsection{Fuerza normal y fuerza de fricción}
+
+Como no existe aceleración en la dirección perpendicular al plano,
+la fuerza normal está dada por
+
+\begin{equation}
+    N=mg\cos\theta.
+\end{equation}
+
+Sustituyendo los valores del problema,
+
+\begin{align}
+    N&=(5,0)(9,81)\cos(30^\circ)\\
+     &\approx42,48\ \mathrm{N}.
+\end{align}
+
+La fuerza de fricción cinética se calcula mediante
+
+\begin{equation}
+    f_k=\mu_kN.
+\end{equation}
+
+Por tanto,
+
+\begin{align}
+    f_k&=(0,20)(42,48)\\
+       &\approx8,50\ \mathrm{N}.
+\end{align}
+
+La fuerza de fricción tiene sentido contrario al desplazamiento
+del bloque.
+
+\subsubsection{Aceleración con fricción}
+
+Aplicando la segunda ley de Newton en la dirección paralela al plano,
+
+\begin{equation}
+    mg\sin\theta-f_k=ma.
+\end{equation}
+
+Despejando la aceleración,
+
+\begin{equation}
+    a=g(\sin\theta-\mu_k\cos\theta).
+\end{equation}
+
+Al sustituir los parámetros,
+
+\begin{align}
+    a&=9,81[\sin(30^\circ)-0,20\cos(30^\circ)]\\
+     &\approx3,206\ \mathrm{m/s^2}.
+\end{align}
+
+En consecuencia,
+
+\begin{equation}
+    \boxed{a\approx3,206\ \mathrm{m/s^2}}.
+\end{equation}
+
+La aceleración es menor que en el caso sin fricción debido a
+la fuerza que se opone al descenso.
+
+\subsubsection{Tiempo de descenso}
+
+Como el bloque parte del reposo y la aceleración es constante,
+el tiempo de descenso se obtiene mediante
+
+\begin{equation}
+    t=\sqrt{\frac{2d}{a}}.
+\end{equation}
+
+Sustituyendo,
+
+\begin{align}
+    t&=\sqrt{\frac{2(8,0)}{3,20585}}\\
+     &\approx2,234\ \mathrm{s}.
+\end{align}
+
+Por tanto, el tiempo de descenso es
+
+\begin{equation}
+    \boxed{t\approx2,234\ \mathrm{s}}.
+\end{equation}
+
+Este tiempo es mayor que el obtenido sin fricción, porque
+la aceleración del bloque disminuye.
+
+\subsubsection{Velocidad final}
+
+La velocidad final se determina mediante la ecuación cinemática
+
+\begin{equation}
+    v_f=\sqrt{2ad}.
+\end{equation}
+
+Al sustituir la aceleración calculada,
+
+\begin{align}
+    v_f&=\sqrt{2(3,20585)(8,0)}\\
+       &\approx7,162\ \mathrm{m/s}.
+\end{align}
+
+Así, la velocidad final es
+
+\begin{equation}
+    \boxed{v_f\approx7,162\ \mathrm{m/s}}.
+\end{equation}
+
+La velocidad final es inferior a la del caso sin fricción,
+lo que evidencia el efecto de la fuerza disipativa.
+
+\subsubsection{Trabajo realizado por la fricción}
+
+El trabajo de la fuerza de fricción es negativo, ya que esta
+fuerza actúa en sentido contrario al desplazamiento:
+
+\begin{equation}
+    W_f=-f_kd.
+\end{equation}
+
+Sustituyendo los valores,
+
+\begin{align}
+    W_f&=-(8,496)(8,0)\\
+       &\approx-67,97\ \mathrm{J}.
+\end{align}
+
+Por tanto,
+
+\begin{equation}
+    \boxed{W_f\approx-67,97\ \mathrm{J}}.
+\end{equation}
+
+El signo negativo indica que la fricción realiza un trabajo
+que reduce la energía mecánica disponible para el movimiento.
+
+\subsubsection{Verificación mediante el teorema trabajo--energía}
+
+El teorema trabajo--energía establece que el trabajo neto
+es igual al cambio de energía cinética. En este caso, el
+peso realiza trabajo positivo y la fricción realiza trabajo
+negativo, mientras que la fuerza normal no realiza trabajo.
+
+Por tanto,
+
+\begin{equation}
+    W_{\mathrm{neto}}=mgd\sin\theta-f_kd=\Delta K.
+\end{equation}
+
+Como el bloque parte del reposo, $K_i=0$, de modo que
+
+\begin{equation}
+    mgd\sin\theta-f_kd=\frac{1}{2}mv_{f,E}^2.
+\end{equation}
+
+Despejando la velocidad,
+
+\begin{equation}
+    v_{f,E}=
+    \sqrt{\frac{2}{m}(mgd\sin\theta-f_kd)}.
+\end{equation}
+
+Al sustituir los valores,
+
+\begin{align}
+    v_{f,E}
+    &=\sqrt{\frac{2}{5,0}
+    [(5,0)(9,81)(8,0)\sin(30^\circ)
+    -(8,496)(8,0)]}\\
+    &\approx7,162\ \mathrm{m/s}.
+\end{align}
+
+La velocidad obtenida mediante el teorema trabajo--energía
+coincide, dentro del redondeo numérico, con la calculada
+mediante las ecuaciones cinemáticas. Esta concordancia
+confirma la consistencia entre ambos métodos de análisis.
+
+
+
+\subsection{Energía disipada por fricción}
+
+La energía potencial gravitatoria inicial del bloque es
+
+\begin{equation}
+    U_i=mgh=(5,0)(9,81)(4,0)=196,20\ \mathrm{J}.
+\end{equation}
+
+En presencia de fricción, una parte de esta energía se transfiere
+al entorno mediante el trabajo de la fuerza de fricción. La
+magnitud de la energía disipada es
+
+\begin{equation}
+    E_{\mathrm{disipada}}=|W_f|.
+\end{equation}
+
+Utilizando el resultado obtenido anteriormente,
+
+\begin{equation}
+    E_{\mathrm{disipada}}\approx67,97\ \mathrm{J}.
+\end{equation}
+
+El porcentaje de energía potencial inicial disipada se calcula
+mediante
+
+\begin{equation}
+    P=\frac{E_{\mathrm{disipada}}}{U_i}\times100\%.
+\end{equation}
+
+Al sustituir los valores,
+
+\begin{align}
+    P&=\frac{67,97}{196,20}\times100\%\\
+     &\approx34,64\%.
+\end{align}
+
+Por tanto, aproximadamente el $34,64\%$ de la energía potencial
+gravitatoria inicial se disipa debido a la fricción. El porcentaje
+restante se transforma en energía cinética del bloque al final
+del recorrido.
+
+\subsection{Comparación entre los dos escenarios}
+
+La Tabla~\ref{tab:comparacion} presenta los resultados obtenidos
+para el movimiento sin fricción y con fricción cinética.
+
+\begin{table}[H]
+\centering
+\caption{Comparación de los resultados del movimiento del bloque.}
+\label{tab:comparacion}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Magnitud} & \textbf{Sin fricción} & \textbf{Con fricción}\\
+\midrule
+Aceleración ($\mathrm{m/s^2}$) & 4,905 & 3,206\\
+Tiempo ($\mathrm{s}$) & 1,806 & 2,234\\
+Velocidad final ($\mathrm{m/s}$) & 8,859 & 7,162\\
+Energía cinética final ($\mathrm{J}$) & 196,20 & 128,23\\
+Trabajo de fricción ($\mathrm{J}$) & 0 & $-67,97$\\
+Energía disipada ($\mathrm{J}$) & 0 & 67,97\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los resultados muestran que la fricción reduce la aceleración
+del bloque de $4,905\ \mathrm{m/s^2}$ a aproximadamente
+$3,206\ \mathrm{m/s^2}$. Como consecuencia, el tiempo de descenso
+aumenta de aproximadamente $1,806\ \mathrm{s}$ a $2,234\ \mathrm{s}$,
+mientras que la velocidad final disminuye de
+$8,859\ \mathrm{m/s}$ a $7,162\ \mathrm{m/s}$.
+
+La energía cinética final también disminuye en presencia de
+fricción. La diferencia entre las energías cinéticas de ambos
+escenarios es aproximadamente igual a la magnitud del trabajo
+realizado por la fricción, lo que confirma el balance energético
+del sistema bajo las condiciones consideradas.
+
+
+
+\section{Implementación computacional en Python}
+
+Para complementar el desarrollo analítico, se implementó un programa
+en Python que permite calcular las magnitudes físicas del bloque
+sobre el plano inclinado y comparar los resultados obtenidos
+mediante las ecuaciones de movimiento y los principios de energía.
+El programa se desarrolló en un entorno Jupyter Notebook.
+
+\subsection{Importación de bibliotecas y definición de parámetros}
+
+En primer lugar, se importaron las bibliotecas necesarias y se
+definieron los parámetros físicos del problema en unidades del
+Sistema Internacional. Estos valores se utilizaron como entrada
+para los cálculos numéricos posteriores.
+
+
+\begin{lstlisting}[language=Python, caption={Importación de bibliotecas y definición de los parámetros físicos}, label={lst:parametros}]
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.patches import Polygon, Arc
+
+# Datos del problema (unidades SI)
+m = 5.0
+theta_grados = 30.0
+d = 8.0
+g = 9.81
+v0 = 0.0
+mu_k = 0.20
+
+# Conversion del angulo a radianes
+theta = math.radians(theta_grados)
+
+print("Datos del problema")
+print(f"  Masa                  m    = {m:.1f} kg")
+print(f"  Angulo                theta = {theta_grados:.0f} grados = {theta:.4f} rad")
+print(f"  Distancia             d    = {d:.1f} m")
+print(f"  Gravedad              g    = {g:.2f} m/s^2")
+print(f"  Velocidad inicial     v0   = {v0:.1f} m/s")
+print(f"  Coef. friccion cin.   mu_k = {mu_k:.2f}")
+\end{lstlisting}
+
+\subsection{Construcción del diagrama de cuerpo libre}
+
+Se utilizó Matplotlib para representar geométricamente el plano
+inclinado, el bloque y las fuerzas que actúan sobre él. Las
+componentes del peso se expresaron en función del ángulo de
+inclinación, mientras que los ejes de referencia se orientaron
+paralela y perpendicularmente a la superficie.
+
+
+\begin{lstlisting}[language=Python, caption={Geometría del plano inclinado y vectores de las fuerzas}, label={lst:geometria_diagrama}]
+# Magnitudes de las fuerzas
+peso = m * g
+normal = m * g * math.cos(theta)
+friccion = mu_k * normal
+
+# Geometria del plano inclinado
+longitud_plano = 10.0
+base = longitud_plano * math.cos(theta)
+altura = longitud_plano * math.sin(theta)
+
+# Vectores unitarios de los ejes inclinados
+u_x = np.array([math.cos(theta), -math.sin(theta)])
+u_y = np.array([math.sin(theta), math.cos(theta)])
+\end{lstlisting}
+
+
+
+El bloque se representa mediante un polígono apoyado sobre el plano inclinado. Las fuerzas se dibujan mediante flechas, cuya dirección permite identificar el peso, la normal, la fricción y las componentes del peso respecto a los ejes de referencia.
+
+\begin{lstlisting}[language=Python, caption={Representación del bloque y las fuerzas}, label={lst:fuerzas_diagrama}]
+# Geometria del bloque
+ancho, alto = 1.6, 1.0
+contacto = np.array([0.0, altura]) + 4.0 * u_x
+
+esquinas = [
+    contacto - ancho/2 * u_x,
+    contacto + ancho/2 * u_x,
+    contacto + ancho/2 * u_x + alto * u_y,
+    contacto - ancho/2 * u_x + alto * u_y
+]
+
+centro = contacto + alto/2 * u_y
+
+# Escala para representar las fuerzas
+escala = 3.5 / peso
+
+# Creacion de la figura
+fig, ax = plt.subplots(figsize=(8, 5.5))
+
+ax.add_patch(Polygon(
+    [[0, 0], [base, 0], [0, altura]],
+    closed=True, facecolor="0.92", edgecolor="black"
+))
+
+ax.add_patch(Polygon(
+    esquinas, closed=True,
+    facecolor="#c9d9ee", edgecolor="black", zorder=2
+))
+\end{lstlisting}
+
+
+\begin{lstlisting}[language=Python, caption={Representacion de las fuerzas y ejes de referencia}, label={lst:flechas_diagrama}]
+# Funcion para dibujar las fuerzas
+def flecha(origen, vector, color, etiqueta,
+           desplazamiento=(0.1, 0.1), estilo="-"):
+    ax.annotate(
+        "", xy=origen + vector, xytext=origen,
+        zorder=3,
+        arrowprops=dict(
+            arrowstyle="-|>", color=color, lw=2,
+            linestyle=estilo, mutation_scale=15
+        )
+    )
+    ax.text(
+        *(origen + vector + np.array(desplazamiento)),
+        etiqueta, color="black", fontsize=12, zorder=4
+    )
+
+# Peso y fuerza normal
+flecha(centro, escala * peso * np.array([0.0, -1.0]),
+       "#2a78d6", r"$\vec{P}$", (0.1, -0.3))
+
+flecha(centro, escala * normal * u_y,
+       "#1baf7a", r"$\vec{N}$", (0.05, 0.1))
+
+# Componentes del peso
+flecha(centro, escala * peso * math.sin(theta) * u_x,
+       "0.45", r"$mg\sin\theta$", (0.1, -0.1), estilo="--")
+
+flecha(centro, -escala * peso * math.cos(theta) * u_y,
+       "0.45", r"$mg\cos\theta$", (-1.6, -0.2), estilo="--")
+
+# Fuerza de friccion
+flecha(contacto - ancho/2 * u_x, -escala * friccion * u_x,
+       "#eb6834", r"$\vec{f}_k$", (-0.45, 0.15))
+
+# Angulo de inclinacion
+ax.add_patch(Arc(
+    (base, 0), 2.4, 2.4,
+    theta1=180-theta_grados, theta2=180
+))
+ax.text(base - 1.75, 0.2, r"$\theta$", fontsize=13)
+
+# Ejes de referencia
+origen_ejes = np.array([7.2, 3.8])
+
+flecha(origen_ejes, 1.1 * u_x,
+       "black", r"$+x$", (0.05, -0.15))
+
+flecha(origen_ejes, 1.1 * u_y,
+       "black", r"$+y$", (0.05, 0.05))
+
+# Ajustes finales de la figura
+ax.set_xlim(-0.5, base + 0.7)
+ax.set_ylim(-0.5, altura + 2.2)
+ax.set_aspect("equal")
+ax.axis("off")
+ax.set_title("Diagrama de cuerpo libre del bloque sobre el plano inclinado")
+\end{lstlisting}
+
+
+La Figura~\ref{fig:diagrama_cuerpo_libre} presenta la representación
+geométrica del sistema y las fuerzas consideradas. La descomposición
+del peso en las direcciones paralela y perpendicular al plano permite
+establecer las ecuaciones de movimiento utilizadas en el análisis.
+La fuerza de fricción se considera únicamente en el escenario en
+el que existe rozamiento entre el bloque y la superficie.
+
+
+
+
+\subsection{Cálculo del movimiento sin fricción}
+
+El primer escenario considera que el bloque desciende sin
+fricción. La aceleración se calcula aplicando la segunda ley
+de Newton, mientras que el tiempo y la velocidad final se
+determinan mediante las ecuaciones cinemáticas. Finalmente,
+se calcula la energía cinética y se verifica la velocidad
+mediante la conservación de la energía mecánica.
+
+\begin{lstlisting}[language=Python, caption={Cálculo de las magnitudes físicas sin fricción}, label={lst:sin_friccion}]
+# Aceleracion sin friccion
+a_sf = g * math.sin(theta)
+
+# Tiempo de descenso
+t_sf = math.sqrt(2 * d / a_sf)
+
+# Velocidad final mediante cinematica
+vf_sf = math.sqrt(v0**2 + 2 * a_sf * d)
+
+# Energia cinetica final
+Kf_sf = 0.5 * m * vf_sf**2
+
+# Verificacion mediante conservacion de energia
+h = d * math.sin(theta)
+vf_energia_sf = math.sqrt(2 * g * h)
+
+print("Resultados sin friccion")
+print(f"Aceleracion: {a_sf:.3f} m/s^2")
+print(f"Tiempo: {t_sf:.3f} s")
+print(f"Velocidad final: {vf_sf:.3f} m/s")
+print(f"Energia cinetica final: {Kf_sf:.2f} J")
+print(f"Velocidad por energia: {vf_energia_sf:.3f} m/s")
+\end{lstlisting}
+
+
+% ---------------------------------------------------------
+% GRAFICAS Y ANALISIS COMPUTACIONAL
+% ---------------------------------------------------------
+
+\section{Análisis gráfico del movimiento}
+
+Para complementar los resultados analíticos, se utilizaron
+representaciones gráficas generadas mediante Python y Matplotlib.
+Estas permiten comparar la evolución de la posición del bloque
+durante el descenso, considerando los escenarios sin fricción
+y con fricción cinética.
+
+\subsection{Posición en función del tiempo}
+
+La Figura~\ref{fig:posicion_tiempo} muestra la posición del bloque
+sobre el plano inclinado en función del tiempo. En ambos escenarios,
+el bloque parte del reposo y recorre una distancia de $8,0\,\mathrm{m}$.
+La diferencia entre las curvas se debe a la variación de la
+aceleración causada por la fricción.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{imagenes/posicion_tiempo.png}
+    \caption{Posición del bloque sobre el plano inclinado en función del tiempo, para los casos sin fricción y con fricción cinética.}
+    \label{fig:posicion_tiempo}
+\end{figure}
+
+\subsection{Código utilizado para generar la gráfica}
+
+La gráfica se obtuvo mediante Matplotlib, representando la posición
+en función del tiempo para ambos escenarios y señalando el instante
+en el que el bloque alcanza el extremo inferior del plano.
+
+\begin{lstlisting}[language=Python, caption={Representación de la posición en función del tiempo}, label={lst:grafica_posicion}]
+fig, ax = plt.subplots(figsize=(8, 4.5))
+
+ax.plot(tiempos_sf, posiciones_sf,
+        color=COLOR_SF, lw=2, label="Sin friccion")
+
+ax.plot(tiempos_cf, posiciones_cf,
+        color=COLOR_CF, lw=2, label="Con friccion")
+
+ax.axhline(d, color="0.5", lw=1, ls=":",
+           label=f"Extremo inferior (d = {d:.1f} m)")
+
+ax.plot(t_sf, d, "o", color=COLOR_SF, ms=8)
+ax.plot(t_cf, d, "o", color=COLOR_CF, ms=8)
+
+ax.annotate(f"t = {t_sf:.2f} s",
+            (t_sf, d), xytext=(-60, -30),
+            textcoords="offset points")
+
+ax.annotate(f"t = {t_cf:.2f} s",
+            (t_cf, d), xytext=(-60, -30),
+            textcoords="offset points")
+
+ax.set_xlabel("Tiempo t [s]")
+ax.set_ylabel("Posicion sobre el plano x [m]")
+ax.set_title("Posicion del bloque a lo largo del plano")
+ax.grid(alpha=0.3)
+ax.legend()
+
+fig.savefig("posicion_tiempo.png",
+            dpi=300, bbox_inches="tight", facecolor="white")
+plt.show()
+\end{lstlisting}
+
+
+% ---------------------------------------------------------
+% GRAFICA DE VELOCIDAD EN FUNCION DEL TIEMPO
+% ---------------------------------------------------------
+
+\subsection{Velocidad en función del tiempo}
+
+La Figura~\ref{fig:velocidad_tiempo} muestra la evolución de
+la velocidad del bloque durante el descenso por el plano
+inclinado. Se comparan los resultados correspondientes a los
+casos sin fricción y con fricción cinética.
+
+En ambos escenarios, la velocidad aumenta linealmente con el
+tiempo debido a que la aceleración es constante. La pendiente
+de cada recta representa la aceleración del bloque. En presencia
+de fricción, dicha pendiente es menor, por lo que el bloque
+alcanza una velocidad final inferior y necesita más tiempo
+para completar el recorrido.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{imagenes/velocidad_tiempo.png}
+    \caption{Velocidad del bloque en función del tiempo para los casos sin fricción y con fricción cinética.}
+    \label{fig:velocidad_tiempo}
+\end{figure}
+
+\subsection{Código utilizado para generar la gráfica}
+
+La representación se obtuvo mediante Matplotlib. Se graficaron
+las velocidades calculadas en función del tiempo y se señalaron
+los puntos correspondientes a la llegada del bloque al extremo
+inferior del plano.
+
+\begin{lstlisting}[language=Python, caption={Representación de la velocidad en función del tiempo}, label={lst:grafica_velocidad}]
+fig, ax = plt.subplots(figsize=(8, 4.5))
+
+ax.plot(tiempos_sf, velocidades_sf, color=COLOR_SF, lw=2,
+        label=f"Sin friccion (pendiente a = {a_sf:.3f} m/s^2)")
+ax.plot(tiempos_cf, velocidades_cf, color=COLOR_CF, lw=2,
+        label=f"Con friccion (pendiente a = {a_cf:.3f} m/s^2)")
+
+ax.plot(t_sf, vf_sf, "o", color=COLOR_SF, ms=8)
+ax.plot(t_cf, vf_cf, "o", color=COLOR_CF, ms=8)
+
+ax.annotate(f"vf = {vf_sf:.2f} m/s",
+            (t_sf, vf_sf), xytext=(10, -5),
+            textcoords="offset points")
+ax.annotate(f"vf = {vf_cf:.2f} m/s",
+            (t_cf, vf_cf), xytext=(-40, 12),
+            textcoords="offset points")
+
+ax.set_xlabel("Tiempo t [s]")
+ax.set_ylabel("Velocidad v [m/s]")
+ax.set_title("Velocidad del bloque a lo largo del plano")
+ax.set_xlim(0, t_cf * 1.12)
+ax.set_ylim(0, vf_sf * 1.15)
+ax.grid(alpha=0.3)
+ax.legend(loc="upper left")
+
+fig.savefig("velocidad_tiempo.png",
+            dpi=300, bbox_inches="tight", facecolor="white")
+plt.show()
+\end{lstlisting}
+
+
+% ---------------------------------------------------------
+% ANALISIS DE LAS TRANSFORMACIONES DE ENERGIA
+% ---------------------------------------------------------
+
+\subsection{Transformación de la energía}
+
+La Figura~\ref{fig:energia_tiempo} muestra la evolución de
+la energía potencial gravitatoria y la energía cinética del
+bloque durante el descenso, considerando los escenarios sin
+fricción y con fricción cinética.
+
+En ausencia de fricción, la disminución de la energía potencial
+gravitatoria se corresponde con el aumento de la energía cinética.
+Por ello, la energía mecánica total permanece constante durante
+el movimiento.
+
+Cuando se incorpora fricción cinética, la energía mecánica
+del bloque disminuye debido al trabajo negativo de esta fuerza.
+La energía disipada se representa mediante la magnitud
+$f_k x$, donde $f_k$ es la fuerza de fricción y $x$ es la
+distancia recorrida sobre el plano. Al considerar esta energía
+disipada, el balance energético permite analizar la transferencia
+de energía durante el descenso.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{imagenes/energia_tiempo.png}
+    \caption{Transformaciones de energía durante el descenso del bloque, en ausencia y presencia de fricción cinética.}
+    \label{fig:energia_tiempo}
+\end{figure}
+
+\subsection{Código utilizado para generar la gráfica de energía}
+
+Para representar las transformaciones de energía se calcularon
+las energías potencial y cinética en cada instante de tiempo.
+En el escenario con fricción también se calculó la energía
+disipada, permitiendo comparar la energía mecánica con el
+balance total de energía.
+
+\begin{lstlisting}[language=Python, caption={Calculo y representacion de las energias durante el descenso}, label={lst:grafica_energia}]
+# Energias en cada instante
+U_t_sf = m * g * (d - posiciones_sf) * math.sin(theta)
+K_t_sf = 0.5 * m * velocidades_sf**2
+
+U_t_cf = m * g * (d - posiciones_cf) * math.sin(theta)
+K_t_cf = 0.5 * m * velocidades_cf**2
+E_dis_t_cf = f_k * posiciones_cf
+
+COLOR_K, COLOR_U, COLOR_DIS = "#2a78d6", "#eb6834", "#1baf7a"
+
+fig, (ax1, ax2) = plt.subplots(
+    1, 2, figsize=(12, 4.5), sharey=True
+)
+
+# Panel izquierdo: sin friccion
+ax1.plot(tiempos_sf, U_t_sf, color=COLOR_U, lw=2,
+         label="Potencial U")
+ax1.plot(tiempos_sf, K_t_sf, color=COLOR_K, lw=2,
+         label="Cinetica K")
+ax1.plot(tiempos_sf, U_t_sf + K_t_sf, color="black",
+         lw=2, ls="--", label="Mecanica E = K + U")
+ax1.set_title("Sin friccion")
+ax1.set_xlabel("Tiempo t [s]")
+ax1.set_ylabel("Energia [J]")
+ax1.grid(alpha=0.3)
+ax1.legend(loc="center left")
+
+# Panel derecho: con friccion
+ax2.plot(tiempos_cf, U_t_cf, color=COLOR_U, lw=2,
+         label="Potencial U")
+ax2.plot(tiempos_cf, K_t_cf, color=COLOR_K, lw=2,
+         label="Cinetica K")
+ax2.plot(tiempos_cf, E_dis_t_cf, color=COLOR_DIS, lw=2,
+         label=r"Disipada $f_k\,x$")
+ax2.plot(tiempos_cf, U_t_cf + K_t_cf, color="black",
+         lw=2, ls="--", label="Mecanica E = K + U")
+ax2.plot(tiempos_cf, U_t_cf + K_t_cf + E_dis_t_cf,
+         color="0.5", lw=1.5, ls=":",
+         label=r"Total $K + U + f_k\,x$")
+ax2.set_title(r"Con friccion ($\mu_k = 0.20$)")
+ax2.set_xlabel("Tiempo t [s]")
+ax2.grid(alpha=0.3)
+ax2.legend(loc="center left")
+
+fig.suptitle("Transformaciones de energia durante el descenso")
+fig.tight_layout()
+fig.savefig("energia_tiempo.png",
+            dpi=300, bbox_inches="tight", facecolor="white")
+plt.show()
+\end{lstlisting}
+
+
+
+
+
+
+
+\section{Conclusiones}
+
+\begin{enumerate}
+
+\item El estudio del movimiento de un bloque sobre un plano inclinado
+permitió aplicar la segunda ley de Newton, las ecuaciones
+cinemáticas y el teorema del trabajo y la energía para comparar
+el comportamiento del sistema en ausencia y presencia de fricción
+cinética.
+
+\item Para el caso sin fricción, se obtuvo una aceleración de
+$4,905\ \mathrm{m/s^2}$ y una velocidad final aproximada de
+$8,859\ \mathrm{m/s}$. La coincidencia entre la velocidad calculada
+mediante las ecuaciones cinemáticas y la obtenida a partir de la
+conservación de la energía mecánica confirma la consistencia de
+ambos métodos para las condiciones ideales consideradas.
+
+\item Al incorporar un coeficiente de fricción cinética de $0,20$,
+la aceleración disminuyó a aproximadamente
+$3,206\ \mathrm{m/s^2}$, mientras que el tiempo de descenso aumentó
+a $2,234\ \mathrm{s}$. Asimismo, la velocidad final se redujo a
+$7,162\ \mathrm{m/s}$, como consecuencia del trabajo negativo
+realizado por la fuerza de fricción durante el desplazamiento.
+
+\item El trabajo realizado por la fricción fue aproximadamente
+$-67,97\ \mathrm{J}$, lo que corresponde a una energía disipada
+de magnitud $67,97\ \mathrm{J}$. Este valor representa
+aproximadamente el $34,64\%$ de la energía potencial gravitatoria
+inicial. Por tanto, la fricción reduce la energía mecánica del
+bloque y transfiere energía al entorno mediante procesos disipativos.
+
+\item La implementación computacional en Python, utilizando
+Jupyter Notebook, permitió organizar los cálculos, generar
+representaciones gráficas y comparar los resultados de los dos
+escenarios. La programación constituyó una herramienta para
+contrastar los resultados analíticos y facilitar la interpretación
+física del movimiento y de las transformaciones de energía.
+
+\end{enumerate}
+
+% ---------------------------------------------------------
+% REFERENCIAS
+% ---------------------------------------------------------
+
+\begin{thebibliography}{9}
+
+\bibitem{halliday}
+Halliday, D., Resnick, R., y Walker, J.
+\textit{Fundamentals of Physics}.
+Wiley.
+
+\bibitem{serway}
+Serway, R. A., y Jewett, J. W.
+\textit{Physics for Scientists and Engineers}.
+Cengage Learning.
+
+\bibitem{python}
+Python Software Foundation.
+\textit{Python Documentation}.
+Disponible en:
+\url{https://docs.python.org/3/}
+
+\bibitem{jupyter}
+Project Jupyter.
+\textit{Jupyter Documentation}.
+Disponible en:
+\url{https://docs.jupyter.org/}
+
+\end{thebibliography}
+
+\end{document}
